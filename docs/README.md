@@ -1,1 +1,1 @@
-Bao cao, slide. Moi nguoi mot thu muc con cho phan cua minh.
+Báo cáo, slide. Mỗi người một thư mục con cho phần của mình.
