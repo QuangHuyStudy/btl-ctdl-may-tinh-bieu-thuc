@@ -1,5 +1,5 @@
 # BÁO CÁO BÀI TẬP LỚN CẤU TRÚC DỮ LIỆU & GIẢI THUẬT
-## ĐỀ TÀI 8: MÁY TÍNH BIỂU THỨC VÀ CÂY BIỂU THỨC
+## ĐỀ TÀI 8: MÁY TÍNH BIỂU THỨC
 ### PHẦN ĐÓNG GÓP CỦA THÀNH VIÊN 2: BỘ TÁCH TỪ (TOKENIZER) VÀ KIỂM TRA CÚ PHÁP (SYNTAX CHECKER)
 
 ---
