@@ -17,7 +17,7 @@ bool evalPostfix(const TokenList& postfix, const HashTable& vars,
         if (t.type == TOK_NUMBER) {
             stackPush(st, t.value);
         } else if (t.type == TOK_VARIABLE) {
-            if (!htGet(vars, t.text, r)) {
+            if (!vars.get(t.text, r)) {
                 errMsg = "bien '" + t.text + "' chua duoc gan gia tri";
                 ok = false;
             } else {
