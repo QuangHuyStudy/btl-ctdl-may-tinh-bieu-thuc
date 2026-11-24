@@ -113,7 +113,6 @@ int main() {
 
     std::cout << "\n=== TINH GIA TRI ===\n";
     HashTable vars;
-    htInit(vars);
 
     tlInit(t);
     tlAppend(t, num(3)); tlAppend(t, num(4)); tlAppend(t, op("+")); tlAppend(t, num(2)); tlAppend(t, op("*"));
@@ -165,6 +164,14 @@ int main() {
     checkEval("zz 2 *   [bien chua gan]", t, vars, false, 0);
     tlDestroy(t);
 
-    htDestroy(vars);
+    vars.set("x", 10);
+
+    tlInit(t);
+    tlAppend(t, var("x"));
+    tlAppend(t, num(2));
+    tlAppend(t, op("*"));
+    checkEval("x 2 *", t, vars, true, 20);
+    tlDestroy(t);
+
     return 0;
 }
