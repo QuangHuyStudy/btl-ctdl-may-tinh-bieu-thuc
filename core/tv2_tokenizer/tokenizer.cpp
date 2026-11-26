@@ -3,7 +3,8 @@
 
 static bool isFunc(const std::string& name) {
     std::string s = "";
-    for (char c : name) s += (char)std::tolower(c);
+    for (unsigned char c : name)
+        s += static_cast<char>(std::tolower(c));
     return s == "sin" || s == "cos" || s == "tan" || s == "cot" ||
            s == "sqrt" || s == "abs" || s == "ln" || s == "log" || s == "exp";
 }
@@ -68,6 +69,12 @@ bool tokenize(const std::string& s, TokenList& out, int& errPos, std::string& er
             t.type = isFunc(ident) ? TOK_FUNCTION : TOK_VARIABLE;
             t.value = 0.0;
             t.text = ident;
+            if (t.type == TOK_FUNCTION) {
+                for (char& c : t.text) {
+                    c = static_cast<char>(
+                        std::tolower(static_cast<unsigned char>(c)));
+                }
+            }
             t.position = start;
             t.unary = false;
             tlAppend(out, t);
