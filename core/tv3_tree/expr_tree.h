@@ -4,7 +4,7 @@
 
 #include <string>
 #include "token.h"
-#include "hash_table.h"
+#include "HashTable.h"
 
 struct ExprNode {
     Token tok;
