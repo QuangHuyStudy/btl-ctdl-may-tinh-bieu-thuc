@@ -42,11 +42,47 @@ bool evalPostfix(const TokenList& postfix, const HashTable& vars,
             } else if (t.text == "sin") {
                 stackPush(st, std::sin(a));
             } else if (t.text == "cos") {
-                stackPush(st, std::cos(a));
-            } else {
-                errMsg = "ham '" + t.text + "' khong duoc ho tro";
-                ok = false;
-            }
+    stackPush(st, std::cos(a));
+} else if (t.text == "tan") {
+    if (std::fabs(std::cos(a)) < 1e-12) {
+        errMsg = "tan khong xac dinh";
+        ok = false;
+    } else {
+        stackPush(st, std::tan(a));
+    }
+} else if (t.text == "cot") {
+    if (std::fabs(std::sin(a)) < 1e-12) {
+        errMsg = "cot khong xac dinh";
+        ok = false;
+    } else {
+        stackPush(st, std::cos(a) / std::sin(a));
+    }
+} else if (t.text == "ln") {
+    if (a <= 0) {
+        errMsg = "ln chi nhan so duong";
+        ok = false;
+    } else {
+        stackPush(st, std::log(a));
+    }
+} else if (t.text == "log") {
+    if (a <= 0) {
+        errMsg = "log chi nhan so duong";
+        ok = false;
+    } else {
+        stackPush(st, std::log10(a));
+    }
+} else if (t.text == "exp") {
+    r = std::exp(a);
+    if (!std::isfinite(r)) {
+        errMsg = "ket qua vuot gioi han";
+        ok = false;
+    } else {
+        stackPush(st, r);
+    }
+} else {
+    errMsg = "ham '" + t.text + "' khong duoc ho tro";
+    ok = false;
+}
         } else if (t.type == TOK_OPERATOR) {
             if (!stackPop(st, b) || !stackPop(st, a)) {
                 errMsg = "thieu toan hang";
