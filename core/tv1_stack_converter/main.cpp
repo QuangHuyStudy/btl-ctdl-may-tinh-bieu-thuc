@@ -10,7 +10,7 @@
 #include "converter.h"
 #include "evaluator.h"
 #include "expr_tree.h"
-#include "hash_table.h"
+#include "HashTable.h"
 
 void printTokens(const TokenList& tokens) {
     for (int i = 0; i < tokens.size; i++) {
