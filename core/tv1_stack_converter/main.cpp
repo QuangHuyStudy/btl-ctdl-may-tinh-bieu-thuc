@@ -39,8 +39,16 @@ bool validVariableName(const std::string& name) {
             return false;
     }
 
-    return name != "sqrt" && name != "abs"
-        && name != "sin" && name != "cos";
+    std::string lowerName;
+for (unsigned char c : name) {
+    lowerName += static_cast<char>(std::tolower(c));
+}
+
+return lowerName != "sqrt" && lowerName != "abs"
+    && lowerName != "sin" && lowerName != "cos"
+    && lowerName != "tan" && lowerName != "cot"
+    && lowerName != "ln" && lowerName != "log"
+    && lowerName != "exp";
 }
 
 void processExpression(const HashTable& vars) {
