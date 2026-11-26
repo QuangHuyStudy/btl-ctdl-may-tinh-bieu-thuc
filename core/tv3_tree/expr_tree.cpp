@@ -234,7 +234,7 @@ static bool evalRec(const ExprNode* n, const HashTable& vars,
     if (t.type == TOK_NUMBER) { res = t.value; return true; }
 
     if (t.type == TOK_VARIABLE) {
-        if (!htGet(vars, t.text, res)) {
+        if (!vars.get(t.text, res)) {
             err = "Bien chua duoc gan gia tri: " + t.text;
             return false;
         }
