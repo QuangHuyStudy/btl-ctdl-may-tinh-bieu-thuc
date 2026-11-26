@@ -4,7 +4,7 @@
 
 #include <string>
 #include "token.h"
-#include "hash_table.h"
+#include "HashTable.h"
 
 // Tinh gia tri bieu thuc hau to, tra cuu bien trong bang bam vars.
 // Tra ve false neu loi (chia cho 0, bien chua gan, thieu toan hang...), errMsg mo ta loi.
