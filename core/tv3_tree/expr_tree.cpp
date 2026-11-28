@@ -109,12 +109,12 @@ std::string traverseLRN(const ExprNode* root) { std::string s; lrn(root, s); ret
 // + - = 1, * / % = 2, ^ = 3, am mot ngoi = 4, la/ham = 5
 static int prec(const ExprNode* n) {
     const Token& t = n->tok;
-    if (isUnary(t)) return 4;
+    if (isUnary(t)) return 3;
     if (isBinary(t)) {
         char c = opChar(t);
         if (c == '+' || c == '-') return 1;
         if (c == '*' || c == '/' || c == '%') return 2;
-        if (c == '^') return 3;
+        if (c == '^') return 4;
     }
     return 5;
 }
@@ -256,10 +256,18 @@ static bool evalRec(const ExprNode* n, const HashTable& vars,
             f += (char)std::tolower((unsigned char)t.text[k]);
         if (f == "sin")       res = std::sin(a);
         else if (f == "cos")  res = std::cos(a);
-        else if (f == "tan")  res = std::tan(a);
-        else if (f == "cot") {
-            if (std::tan(a) == 0) { err = "cot khong xac dinh"; return false; }
-            res = 1.0 / std::tan(a);
+        else if (f == "tan") {
+            if (std::fabs(std::cos(a)) < 1e-12) {
+                err = "tan khong xac dinh";
+                return false;
+            }
+            res = std::tan(a);
+        } else if (f == "cot") {
+            if (std::fabs(std::sin(a)) < 1e-12) {
+                err = "cot khong xac dinh";
+                return false;
+            }
+            res = std::cos(a) / std::sin(a);
         }
         else if (f == "exp")  res = std::exp(a);
         else if (f == "abs")  res = std::fabs(a);
@@ -310,9 +318,23 @@ static bool evalRec(const ExprNode* n, const HashTable& vars,
 bool evalTree(const ExprNode* root, const HashTable& vars,
               double& result, std::string& errMsg) {
     errMsg.clear();
-    if (!root) { errMsg = "Cay rong"; return false; }
+    result = 0;
+
+    if (!root) {
+        errMsg = "Cay rong";
+        return false;
+    }
+
     double v = 0;
-    if (!evalRec(root, vars, v, errMsg)) return false;
+
+    if (!evalRec(root, vars, v, errMsg))
+        return false;
+
+    if (!std::isfinite(v)) {
+        errMsg = "Ket qua khong xac dinh hoac vuot gioi han";
+        return false;
+    }
+
     result = v;
     return true;
 }
