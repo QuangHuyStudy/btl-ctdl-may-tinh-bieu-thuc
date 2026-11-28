@@ -1,5 +1,7 @@
 #include "HashTable.h"
 #include <fstream>
+#include <iomanip>
+#include <limits>
 
 HashTable::HashTable(int size, bool autoRehash)
     : M(size > 0 ? size : 101), count(0), autoRehash(autoRehash) {
@@ -95,10 +97,16 @@ void HashTable::print(std::ostream& os) const {
 bool HashTable::saveToFile(const std::string& path) const {
     std::ofstream f(path);
     if (!f) return false;
+
+    f << std::setprecision(
+        std::numeric_limits<double>::max_digits10);
+
     for (int i = 0; i < M; i++)
         for (HNode* p = table[i]; p; p = p->next)
             f << p->name << " " << p->value << "\n";
-    return true;
+
+    f.close();
+    return !f.fail();
 }
 
 bool HashTable::loadFromFile(const std::string& path) {
