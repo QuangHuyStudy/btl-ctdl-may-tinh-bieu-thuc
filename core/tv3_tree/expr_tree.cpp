@@ -106,7 +106,7 @@ std::string traverseNLR(const ExprNode* root) { std::string s; nlr(root, s); ret
 std::string traverseLRN(const ExprNode* root) { std::string s; lrn(root, s); return s; }
 
 // ---------- Duyet LNR (trung to, chen ngoac khi can) ----------
-// + - = 1, * / % = 2, ^ = 3, am mot ngoi = 4, la/ham = 5
+// + - = 1, * / % = 2, am mot ngoi = 3, ^ = 4, la/ham = 5
 static int prec(const ExprNode* n) {
     const Token& t = n->tok;
     if (isUnary(t)) return 3;
