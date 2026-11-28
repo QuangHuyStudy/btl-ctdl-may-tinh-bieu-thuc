@@ -34,8 +34,10 @@ int treeHeight(const ExprNode* root);
 bool evalTree(const ExprNode* root, const HashTable& vars,
               double& result, std::string& errMsg);
 
-// Nang cao (neu con thoi gian):
-// ExprNode* simplify(ExprNode* root);                    // x*1 -> x, 0+x -> x
-// ExprNode* derivative(const ExprNode* root, const std::string& var);
+// Nang cao: Rut gon cay bieu thuc.
+ExprNode* simplify(ExprNode* root);
+
+// Nang cao: Tinh dao ham theo mot bien.
+ExprNode* derivative(const ExprNode* root, const std::string& var);
 
 #endif
