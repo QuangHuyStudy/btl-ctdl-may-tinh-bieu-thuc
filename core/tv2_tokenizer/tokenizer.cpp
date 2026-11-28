@@ -1,5 +1,6 @@
 #include "tokenizer.h"
 #include <cctype>
+#include <stdexcept>
 
 static bool isFunc(const std::string& name) {
     std::string s = "";
@@ -43,7 +44,19 @@ bool tokenize(const std::string& s, TokenList& out, int& errPos, std::string& er
 
             Token t;
             t.type = TOK_NUMBER;
-            t.value = std::stod(num);
+            try {
+                t.value = std::stod(num);
+            } catch (const std::out_of_range&) {
+                errPos = start;
+                errMsg = "So vuot gioi han cho phep";
+                tlDestroy(out);
+                return false;
+            } catch (const std::invalid_argument&) {
+                errPos = start;
+                errMsg = "So khong hop le";
+                tlDestroy(out);
+                return false;
+            }
             t.text = num;
             t.position = start;
             t.unary = false;
